@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4a7c6f">
+<title>PMP Final Drill — Aung Min</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  
+  :root {
+    --bg: #f4f1ea;
+    --bg-card: #ffffff;
+    --ink: #2d3e3a;
+    --ink-soft: #5a6b67;
+    --sage: #7ba89c;
+    --sage-dark: #4a7c6f;
+    --sage-light: #c4dccf;
+    --sage-bg: #e8f0eb;
+    --terracotta: #c97757;
+    --terracotta-soft: #f4d4c2;
+    --gold: #d4a857;
+    --gold-soft: #f5e7c5;
+    --plum: #8b6b8d;
+    --plum-soft: #e8d8e8;
+    --coral: #e08571;
+    --shadow: 0 2px 12px rgba(45, 62, 58, 0.06);
+    --shadow-soft: 0 1px 4px rgba(45, 62, 58, 0.04);
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 15px;
+    padding-bottom: 24px;
+  }
+  
+  .header {
+    background: linear-gradient(135deg, #4a7c6f 0%, #7ba89c 100%);
+    color: white;
+    padding: 20px 18px 18px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 140px;
+    height: 140px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    width: 100px;
+    height: 100px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  
+  .header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+    position: relative;
+  }
+  
+  .header .subtitle {
+    font-size: 12.5px;
+    opacity: 0.95;
+    font-weight: 500;
+    position: relative;
+  }
+  
+  .header .date {
+    margin-top: 8px;
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 600;
+    position: relative;
+  }
+  
+  /* TABS */
+  .tabs-wrap {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 50;
+    padding: 10px 0 6px;
+    border-bottom: 1px solid rgba(122, 168, 156, 0.2);
+    box-shadow: 0 2px 8px rgba(45, 62, 58, 0.04);
+  }
+  
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 0 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  
+  .tabs::-webkit-scrollbar { display: none; }
+  
+  .tab {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: var(--bg-card);
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .tab.active {
+    background: var(--sage-dark);
+    color: white;
+    box-shadow: 0 2px 8px rgba(74, 124, 111, 0.3);
+  }
+  
+  .tab:not(.active):active {
+    background: var(--sage-bg);
+  }
+  
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 14px 16px 24px;
+  }
+  
+  /* Panels */
+  .panel {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+  
+  .panel.active {
+    display: block;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Section */
+  section {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  
+  section h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--sage-light);
+    color: var(--sage-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  section h2 .emoji {
+    font-size: 20px;
+  }
+  
+  h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--terracotta);
+    margin: 14px 0 8px;
+  }
+  
+  h3:first-of-type { margin-top: 4px; }
+  
+  /* Mindset box */
+  .mindset {
+    background: linear-gradient(135deg, var(--sage-bg) 0%, var(--gold-soft) 100%);
+    border-radius: 14px;
+    padding: 18px;
+    margin: 10px 0;
+    border-left: 4px solid var(--sage-dark);
+    font-style: italic;
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  
+  /* Lists */
+  ul, ol {
+    padding-left: 20px;
+    margin: 6px 0;
+  }
+  
+  li {
+    margin-bottom: 5px;
+    line-height: 1.55;
+    font-size: 14px;
+  }
+  
+  li strong {
+    color: var(--sage-dark);
+  }
+  
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 8px 0;
+    border-radius: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--bg-card);
+  }
+  
+  th {
+    background: var(--sage-dark);
+    color: white;
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+  }
+  
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--sage-light);
+    vertical-align: top;
+  }
+  
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--sage-bg); }
+  
+  /* Cards */
+  .card {
+    background: var(--sage-bg);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    border-left: 4px solid var(--sage-dark);
+    font-size: 14px;
+  }
+  
+  .card.terra {
+    background: var(--terracotta-soft);
+    border-left-color: var(--terracotta);
+  }
+  
+  .card.gold {
+    background: var(--gold-soft);
+    border-left-color: var(--gold);
+  }
+  
+  .card.plum {
+    background: var(--plum-soft);
+    border-left-color: var(--plum);
+  }
+  
+  /* Flag chips */
+  .flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  
+  .chip {
+    padding: 6px 10px;
+    border-radius: 16px;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+  
+  .chip.green {
+    background: var(--sage-bg);
+    color: var(--sage-dark);
+    border: 1px solid var(--sage);
+  }
+  
+  .chip.red {
+    background: var(--terracotta-soft);
+    color: #8b3a1e;
+    border: 1px solid var(--terracotta);
+  }
+  
+  /* Highlights */
+  .highlight {
+    background: var(--gold-soft);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+    color: #8a6a25;
+  }
+  
+  .formula {
+    background: var(--ink);
+    color: var(--sage-light);
+    padding: 12px;
+    border-radius: 8px;
+    font-family: 'SF Mono', Consolas, monospace;
+    font-size: 12.5px;
+    margin: 8px 0;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.5;
+  }
+  
+  .warn {
+    font-size: 12.5px;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-top: 6px;
+  }
+  
+  /* Filters */
+  .filter-grid {
+    display: grid;
+    gap: 7px;
+    margin: 10px 0;
+  }
+  
+  .filter {
+    background: linear-gradient(to right, var(--sage-bg), transparent);
+    padding: 9px 12px;
+    border-radius: 8px;
+    border-left: 3px solid var(--sage-dark);
+    font-size: 13.5px;
+  }
+  
+  .filter strong {
+    color: var(--sage-dark);
+  }
+  
+  /* Five sentences */
+  .sentences {
+    background: linear-gradient(135deg, var(--plum-soft) 0%, var(--gold-soft) 100%);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 10px 0;
+  }
+  
+  .sentences ol {
+    padding-left: 20px;
+  }
+  
+  .sentences li {
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  
+  .sentences strong {
+    color: var(--plum);
+  }
+  
+  /* Final wish */
+  .final {
+    background: linear-gradient(135deg, var(--sage-dark) 0%, var(--plum) 100%);
+    color: white;
+    padding: 24px 20px;
+    border-radius: 16px;
+    text-align: center;
+    margin: 16px 0 8px;
+    box-shadow: var(--shadow);
+  }
+  
+  .final h2 {
+    color: white;
+    border-bottom: none;
+    justify-content: center;
+    font-size: 18px;
+    padding-bottom: 0;
+    margin-bottom: 10px;
+  }
+  
+  .final p {
+    margin: 6px 0;
+    font-size: 14px;
+    opacity: 0.95;
+  }
+  
+  .final .big {
+    font-size: 15.5px;
+    font-weight: 700;
+    margin: 12px 0;
+  }
+  
+  /* Small helper */
+  .note {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-top: 6px;
+  }
+  
+  @media (max-width: 380px) {
+    body { font-size: 14px; }
+    .header h1 { font-size: 18px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+    .tab { font-size: 12px; padding: 7px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🎯 PMP Final Drill</h1>
+  <div class="subtitle">Aung Min · Complete ECO Coverage</div>
+  <div class="date">📅 Exam Tomorrow — Trust Your Prep</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-panel="mindset">🧠 Mindset</div>
+    <div class="tab" data-panel="filters">🔄 Filters</div>
+    <div class="tab" data-panel="people">👥 People</div>
+    <div class="tab" data-panel="process">⚙️ Process</div>
+    <div class="tab" data-panel="evm">📊 EVM</div>
+    <div class="tab" data-panel="agile">🔄 Agile</div>
+    <div class="tab" data-panel="keywords">🚩 Keywords</div>
+    <div class="tab" data-panel="examday">🧪 Exam Day</div>
+    <div class="tab" data-panel="final">💎 Final</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- MINDSET -->
+  <div class="panel active" id="panel-mindset">
+    <section>
+      <h2><span class="emoji">🧠</span> The One-Line Mindset</h2>
+      <div class="mindset">
+        "What would a calm, ethical, servant-leader PM — who has all day to investigate, no ego, and full authority within process — do here?"
+      </div>
+      <p style="margin-top: 10px; font-size: 14px;">
+        If your gut says <em>"act fast, escalate, replace, hire, crash, overtime"</em> → <strong style="color: var(--terracotta);">pause</strong>. Probably a trap.
+      </p>
+
+      <h3>The Five Sentences</h3>
+      <div class="sentences">
+        <ol>
+          <li><strong>Investigate before you act</strong> — root cause before solving.</li>
+          <li><strong>Talk to the person, not about them</strong> — private first.</li>
+          <li><strong>Facilitate, don't dictate</strong> — team owns solution.</li>
+          <li><strong>Follow methodology and process</strong> — CCB / backlog.</li>
+          <li><strong>Be transparent and ethical</strong> — never hide, never bend.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="panel" id="panel-filters">
+    <section>
+      <h2><span class="emoji">🔄</span> The 9 Filters (Apply in Order)</h2>
+      <div class="filter-grid">
+        <div class="filter"><strong>1. Assess Before Act</strong> — investigate before solving</div>
+        <div class="filter"><strong>2. Escalation = Last Resort</strong> — direct approach first</div>
+        <div class="filter"><strong>3. Collaborate Over Control</strong> — facilitate, don't dictate</div>
+        <div class="filter"><strong>4. Match Methodology</strong> — predictive vs agile tools</div>
+        <div class="filter"><strong>5. Follow the Process</strong> — change control, formal channels</div>
+        <div class="filter"><strong>6. Anchor to Documents</strong> — charter, plans, registers</div>
+        <div class="filter"><strong>7. Proactive &gt; Reactive</strong> — leading indicators matter</div>
+        <div class="filter"><strong>8. People First</strong> — private conversation before action</div>
+        <div class="filter"><strong>9. Transparency Wins</strong> — never hide, never bend</div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">⚡</span> Tiebreakers (in order)</h2>
+      <ol>
+        <li>Which happens <strong>FIRST</strong> in sequence?</li>
+        <li>Which respects <strong>ROLE authority</strong>?</li>
+        <li>Which is more <strong>COLLABORATIVE</strong>?</li>
+        <li>Which addresses <strong>ROOT CAUSE</strong>?</li>
+        <li>Which is <strong>LESS DRASTIC</strong>?</li>
+        <li>Which is <strong>MORE ETHICAL / TRANSPARENT</strong>?</li>
+      </ol>
+    </section>
+  </div>
+
+  <!-- PEOPLE -->
+  <div class="panel" id="panel-people">
+    <section>
+      <h2><span class="emoji">👥</span> People-First Patterns</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Scenario</th><th>Correct Move</th></tr>
+          <tr><td>Member underperforms</td><td>Meet privately, find root cause</td></tr>
+          <tr><td>Two members in conflict</td><td>Meet each privately, then facilitate</td></tr>
+          <tr><td>Senior criticizes junior publicly</td><td>Meet privately with senior</td></tr>
+          <tr><td>One reports another</td><td>Don't act on hearsay — talk privately</td></tr>
+          <tr><td>Sponsor emotional outburst</td><td>Meet privately, acknowledge</td></tr>
+          <tr><td>Stakeholder absent</td><td>Engage, adjust approach</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🤝</span> Conflict Modes (PMI Order)</h2>
+      <div class="card">
+        <ol>
+          <li><strong>Collaborating ⭐</strong> — PMI's favorite, win-win</li>
+          <li><strong>Compromising</strong> — partial solution</li>
+          <li><strong>Smoothing</strong> — preserve relationship</li>
+          <li><strong>Forcing</strong> — emergency only</li>
+          <li><strong>Withdrawing</strong> — rarely on exam</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🌱</span> Tuckman's Stages</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Stage</th><th>Signal</th><th>PM Move</th></tr>
+          <tr><td>Forming</td><td>Polite, dependent</td><td>Charter, direction</td></tr>
+          <tr><td>Storming</td><td>Conflict surfaces</td><td>Facilitate, don't suppress</td></tr>
+          <tr><td>Norming</td><td>Agreements emerge</td><td>Reinforce patterns</td></tr>
+          <tr><td>Performing</td><td>Self-organizing</td><td>Remove impediments</td></tr>
+          <tr><td>Adjourning</td><td>Closing</td><td>Recognize, lessons</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">💡</span> Motivation Theories</h2>
+      <div class="card terra">
+        <ul>
+          <li><strong>Maslow:</strong> Physiological → Safety → Social → Esteem → Self-actualization</li>
+          <li><strong>Herzberg:</strong> Hygiene (prevent dissatisfaction) vs Motivators (drive performance)</li>
+          <li><strong>McGregor:</strong> Theory X (control) vs Theory Y ⭐ (empower)</li>
+          <li><strong>McClelland:</strong> Achievement / Affiliation / Power</li>
+          <li><strong>Vroom:</strong> Expectancy × Instrumentality × Valence</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">❤️</span> Emotional Intelligence (4)</h2>
+      <ol>
+        <li><strong>Self-awareness</strong> — recognize own emotions</li>
+        <li><strong>Self-management</strong> — regulate own emotions</li>
+        <li><strong>Social awareness</strong> — recognize others'</li>
+        <li><strong>Relationship management</strong> — use EQ with others</li>
+      </ol>
+      <p class="note">When question mentions emotion → answer is private conversation + acknowledge.</p>
+    </section>
+
+    <section>
+      <h2><span class="emoji">📈</span> Stakeholder Engagement</h2>
+      <div class="card">
+        <strong>Levels:</strong><br>
+        Unaware → Resistant → Neutral → Supportive → <strong>Leading ⭐</strong>
+        <br><br>
+        Move stakeholders <strong>toward Leading</strong> via tailored engagement.
+      </div>
+
+      <h3>Stakeholder Priority (when multiple upset)</h3>
+      <ol>
+        <li><strong>Highest-power</strong> (sponsor, exec)</li>
+        <li><strong>Source of disturbance</strong> (root cause person)</li>
+        <li><strong>Most affected delivery resources</strong> (team)</li>
+        <li><strong>Peripheral observers</strong></li>
+      </ol>
+    </section>
+  </div>
+
+  <!-- PROCESS -->
+  <div class="panel" id="panel-process">
+    <section>
+      <h2><span class="emoji">⚙️</span> 5 Process Groups</h2>
+      <div class="card gold">
+        Initiating → Planning → Executing → Monitoring & Controlling → Closing
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🔁</span> Change Control Sequence ⭐</h2>
+      <div class="formula">1. Change requested
+2. EVALUATE IMPACT ← FIRST!
+   (scope, schedule, cost, quality, risk)
+3. Submit change request to CCB
+4. CCB decides
+5. If approved → update baselines
+6. Implement and monitor</div>
+      <p class="warn">⚠️ "Submit to CCB" before evaluating impact = wrong.</p>
+    </section>
+
+    <section>
+      <h2><span class="emoji">📉</span> Variance Response</h2>
+      <div class="formula">Analyze root cause → Respond → Forecast → Communicate</div>
+      <p class="note">Skip root cause = wrong answer.</p>
+    </section>
+
+    <section>
+      <h2><span class="emoji">⏩</span> Schedule Compression</h2>
+      <div class="card terra">
+        <ul>
+          <li><strong>Fast-tracking</strong> — parallel activities (free, adds risk)</li>
+          <li><strong>Crashing</strong> — add resources (costs money)</li>
+        </ul>
+        <p style="margin-top: 8px;">Try fast-track first, crash only if needed. <strong>Critical path only.</strong></p>
+        <p class="warn">⚠️ Don't crash if SPI &gt; 1 (already ahead)!</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">⚠️</span> Risk Responses</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Threats</th><th>Opportunities</th></tr>
+          <tr><td>Avoid</td><td>Exploit</td></tr>
+          <tr><td>Transfer</td><td>Share</td></tr>
+          <tr><td>Mitigate</td><td>Enhance</td></tr>
+          <tr><td>Accept</td><td>Accept</td></tr>
+          <tr><td>Escalate</td><td>Escalate</td></tr>
+        </table>
+      </div>
+      <p class="note">EMV = Probability × Impact. New risk = update register first.</p>
+    </section>
+
+    <section>
+      <h2><span class="emoji">✅</span> Quality</h2>
+      <div class="card gold">
+        Plan → Manage (audit) → Control (inspect)
+        <br><br>
+        <strong>Rule of 7:</strong> 7 consecutive points on one side of mean = out of control
+        <br>
+        <strong>Cost:</strong> Prevention + Appraisal (cheap) vs Failures (expensive)
+        <br>
+        <strong>PMI prefers prevention over inspection.</strong>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">📜</span> Contract Types</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Type</th><th>Risk</th><th>When</th></tr>
+          <tr><td>FFP / FPIF / FP-EPA</td><td>Vendor</td><td>Scope defined</td></tr>
+          <tr><td>CPFF / CPIF / CPAF</td><td>Buyer</td><td>Scope uncertain</td></tr>
+          <tr><td>T&amp;M</td><td>Buyer (capped)</td><td>Short-term</td></tr>
+        </table>
+      </div>
+      <p class="note">💡 Fixed = vendor pays surprises. Cost Plus = buyer pays.</p>
+
+      <h3>Procurement Documents</h3>
+      <ul>
+        <li><strong>RFI</strong> — Information (early)</li>
+        <li><strong>RFQ</strong> — Quote (price, defined)</li>
+        <li><strong>RFP</strong> — Proposal (complex solution)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="emoji">📏</span> Estimation</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Analogous</strong> — top-down, fast, less accurate</li>
+          <li><strong>Parametric</strong> — statistical relationships</li>
+          <li><strong>Bottom-up</strong> — most accurate, slow</li>
+          <li><strong>Triangular:</strong> (O + M + P) / 3</li>
+          <li><strong>Beta / PERT:</strong> (O + 4M + P) / 6</li>
+          <li><strong>SD:</strong> (P − O) / 6</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">📞</span> Communications</h2>
+      <div class="formula">Channels = N × (N − 1) / 2</div>
+      <p class="note">10 people = 45 channels · 5 people = 10 channels</p>
+      
+      <div class="card plum" style="margin-top: 10px;">
+        <strong>Mehrabian (55-38-7):</strong><br>
+        55% body language · 38% tone · 7% words<br>
+        (Why face-to-face wins for sensitive topics)
+      </div>
+    </section>
+  </div>
+
+  <!-- EVM -->
+  <div class="panel" id="panel-evm">
+    <section>
+      <h2><span class="emoji">📊</span> EVM Formulas</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Metric</th><th>Formula</th><th>Meaning</th></tr>
+          <tr><td>CV</td><td>EV − AC</td><td>Cost Variance</td></tr>
+          <tr><td>SV</td><td>EV − PV</td><td>Schedule Variance</td></tr>
+          <tr><td>CPI</td><td>EV / AC</td><td>&lt;1 over budget</td></tr>
+          <tr><td>SPI</td><td>EV / PV</td><td>&lt;1 behind</td></tr>
+          <tr><td>EAC</td><td>BAC / CPI</td><td>Forecast total</td></tr>
+          <tr><td>ETC</td><td>EAC − AC</td><td>To finish</td></tr>
+          <tr><td>VAC</td><td>BAC − EAC</td><td>Variance @ end</td></tr>
+          <tr><td>TCPI</td><td>(BAC−EV)/(BAC−AC)</td><td>To-complete index</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🎯</span> Interpretation</h2>
+      <div class="card gold">
+        <ul>
+          <li><strong>= 1.0</strong> → on track</li>
+          <li><strong>&gt; 1.0</strong> → ✅ ahead / under budget</li>
+          <li><strong>&lt; 1.0</strong> → ⚠️ behind / over budget</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🧮</span> Worked Example</h2>
+      <div class="formula">EV = 480, AC = 600, PV = 540, BAC = 800
+
+CPI = 480/600 = 0.80 (over budget)
+SPI = 480/540 = 0.89 (behind schedule)
+EAC = 800/0.80 = 1000
+VAC = 800 − 1000 = −200 (overrun)
+ETC = 1000 − 600 = 400</div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">📌</span> Key EVM Traps</h2>
+      <div class="card terra">
+        <ul>
+          <li>"Revise baseline" without CCB approval = wrong</li>
+          <li>Skipping root cause analysis = wrong</li>
+          <li>Crashing schedule when SPI &gt; 1 = wrong</li>
+          <li>Communicating numbers without diagnosing why = wrong</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- AGILE -->
+  <div class="panel" id="panel-agile">
+    <section>
+      <h2><span class="emoji">📖</span> Agile Manifesto</h2>
+      <div class="card plum">
+        <ul>
+          <li><strong>Individuals & interactions</strong> over processes & tools</li>
+          <li><strong>Working software</strong> over docs</li>
+          <li><strong>Customer collaboration</strong> over contract</li>
+          <li><strong>Responding to change</strong> over following plan</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">👤</span> Scrum Roles</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Role</th><th>Responsibility</th></tr>
+          <tr><td>Product Owner</td><td>Backlog, value, accepts work</td></tr>
+          <tr><td>Scrum Master / PM</td><td>Servant leader, removes impediments</td></tr>
+          <tr><td>Dev Team</td><td>Self-organizing, estimates, delivers</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">📅</span> Scrum Events (2-week)</h2>
+      <ul>
+        <li><strong>Sprint Planning</strong> — 4 hrs — plan sprint</li>
+        <li><strong>Daily Standup</strong> — 15 min — blockers</li>
+        <li><strong>Sprint Review</strong> — 2 hrs — demo</li>
+        <li><strong>Retrospective</strong> — 1.5 hrs — team improvement</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🚧</span> Agile Rules</h2>
+      <div class="card plum">
+        <ul>
+          <li>Don't change sprint length mid-sprint</li>
+          <li>Don't add scope to current sprint → backlog for next</li>
+          <li>Team owns estimates · PO owns priorities</li>
+          <li><strong>Definition of Done</strong> — update when defects escape</li>
+          <li><strong>Definition of Ready</strong> — story ready to work</li>
+          <li>Velocity is team-specific — never compare</li>
+          <li>Velocity stabilizes around sprint 3-4</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🎲</span> Story Estimation</h2>
+      <div class="card">
+        <strong>Fibonacci:</strong> 1, 2, 3, 5, 8, 13, 21
+        <br><strong>Planning Poker:</strong> team consensus
+        <br><strong>T-shirt sizes:</strong> XS / S / M / L / XL
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🔧</span> Agile Improvement Tools</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Issue</th><th>Tool</th></tr>
+          <tr><td>Process problems</td><td>Retrospective</td></tr>
+          <tr><td>DoD too loose</td><td>Update DoD</td></tr>
+          <tr><td>Story too vague</td><td>Update DoR</td></tr>
+          <tr><td>Estimation off</td><td>Planning poker</td></tr>
+          <tr><td>Team dynamics</td><td>Team charter</td></tr>
+          <tr><td>Defect escape</td><td>RCA + update DoD</td></tr>
+          <tr><td>Velocity drop</td><td>Retrospective</td></tr>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- KEYWORDS -->
+  <div class="panel" id="panel-keywords">
+    <section>
+      <h2><span class="emoji">✅</span> Green Flags (Often Correct)</h2>
+      <div class="flags">
+        <span class="chip green">Meet privately</span>
+        <span class="chip green">Assess impact</span>
+        <span class="chip green">Facilitate discussion</span>
+        <span class="chip green">Identify root cause</span>
+        <span class="chip green">Collaborate with team</span>
+        <span class="chip green">Update risk register</span>
+        <span class="chip green">Engage product owner</span>
+        <span class="chip green">Conduct retrospective</span>
+        <span class="chip green">Follow procedure</span>
+        <span class="chip green">Empower team</span>
+        <span class="chip green">Submit change request</span>
+        <span class="chip green">Review the document</span>
+        <span class="chip green">Understand why</span>
+        <span class="chip green">Acknowledge feelings</span>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">❌</span> Red Flags (Usually Wrong)</h2>
+      <div class="flags">
+        <span class="chip red">Replace member</span>
+        <span class="chip red">Escalate (first)</span>
+        <span class="chip red">Immediately</span>
+        <span class="chip red">Work overtime</span>
+        <span class="chip red">Ignore</span>
+        <span class="chip red">Stop the project</span>
+        <span class="chip red">Hide / withhold</span>
+        <span class="chip red">Bypass process</span>
+        <span class="chip red">Hire external (first)</span>
+        <span class="chip red">Add resources (first)</span>
+        <span class="chip red">Revise baseline (no CCB)</span>
+        <span class="chip red">Issue breach (no investigation)</span>
+        <span class="chip red">Persuade to accept</span>
+        <span class="chip red">Informal agreement</span>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🗂️</span> Symptom → Document</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Symptom</th><th>Document</th></tr>
+          <tr><td>Project purpose unclear</td><td>Charter</td></tr>
+          <tr><td>Value / ROI questions</td><td>Business Case</td></tr>
+          <tr><td>Communication gaps</td><td>Comms Plan</td></tr>
+          <tr><td>Stakeholder issues</td><td>Stakeholder Engagement Plan</td></tr>
+          <tr><td>New risk</td><td>Risk Register</td></tr>
+          <tr><td>Team conflict</td><td>Team Charter / Ground Rules</td></tr>
+          <tr><td>Quality defect</td><td>RCA + DoD</td></tr>
+          <tr><td>Compliance</td><td>Verify w/ SME — never bypass</td></tr>
+          <tr><td>Unknown stakeholder</td><td>Stakeholder Register</td></tr>
+          <tr><td>Vendor issues</td><td>Procurement Plan / Contract</td></tr>
+          <tr><td>Past problem</td><td>Lessons Learned Register</td></tr>
+          <tr><td>Tasks unclear</td><td>WBS / RACI</td></tr>
+          <tr><td>Schedule slipping</td><td>Critical Path / Network</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">⚡</span> Watch Words in Stems</h2>
+      <div class="card gold">
+        <strong>Often wrong:</strong> "always," "never," "must," "immediately"<br><br>
+        <strong>Pick BEST not just good:</strong> "first," "next," "best," "most appropriate"
+      </div>
+    </section>
+  </div>
+
+  <!-- EXAM DAY -->
+  <div class="panel" id="panel-examday">
+    <section>
+      <h2><span class="emoji">📋</span> The Numbers</h2>
+      <div class="card gold">
+        <ul>
+          <li><strong>180 questions · 230 minutes</strong></li>
+          <li><strong>~77 seconds / question</strong></li>
+          <li>Two 10-min breaks (after Q60 & Q120)</li>
+          <li>People 42% · Process 50% · Business 8%</li>
+          <li>~50% predictive · ~50% agile/hybrid</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🌅</span> Morning Of</h2>
+      <ul>
+        <li>✅ Good breakfast (not heavy)</li>
+        <li>✅ Arrive 30 min early</li>
+        <li>✅ Bathroom break before starting</li>
+        <li>✅ ID + confirmation ready</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🎯</span> During the Exam</h2>
+      <ul>
+        <li>⏱️ Watch the clock — don't get stuck</li>
+        <li>🔖 Mark uncertain ones, move on</li>
+        <li>📖 <strong>Read the LAST sentence first</strong></li>
+        <li>❌ Eliminate 2 obviously wrong first</li>
+        <li>🚩 <span class="highlight">"always," "never," "must"</span> — often wrong</li>
+        <li>🎯 <span class="highlight">"first," "next," "best"</span> — pick BEST</li>
+        <li>🧘 If stuck: breathe, mark, move on</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🆘</span> When Truly Stuck</h2>
+      <ol>
+        <li>Identify methodology (predictive/agile/hybrid)</li>
+        <li>Identify what's asked (first? root cause?)</li>
+        <li>Apply Filter 1 (assess vs act)</li>
+        <li>Apply tiebreakers in order</li>
+        <li>Mark and move on</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span class="emoji">☕</span> Use Your Breaks</h2>
+      <div class="card terra">
+        Stand · stretch · water · breathe<br><br>
+        Don't review past questions — <strong>only move forward.</strong>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🧘</span> Stress Management</h2>
+      <div class="card">
+        <ul>
+          <li>Hard question rattles you → 5-second breath</li>
+          <li>Don't let one question affect the next 10</li>
+          <li>You need to pass, not perfect</li>
+          <li>Breathing slow = thinking clear</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- FINAL -->
+  <div class="panel" id="panel-final">
+    <section>
+      <h2><span class="emoji">💎</span> The Five Sentences</h2>
+      <div class="sentences">
+        <ol>
+          <li><strong>Investigate before you act</strong> — root cause before solving.</li>
+          <li><strong>Talk to the person, not about them</strong> — private conversation first.</li>
+          <li><strong>Facilitate, don't dictate</strong> — team owns solution.</li>
+          <li><strong>Follow methodology and process</strong> — CCB / backlog + PO.</li>
+          <li><strong>Be transparent and ethical</strong> — never hide, never bend.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🎯</span> The One-Line Mindset</h2>
+      <div class="mindset">
+        "What would a calm, ethical, servant-leader PM — who has all day to investigate, no ego, and full authority within process — do here?"
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="emoji">🌙</span> Tonight's Plan</h2>
+      <div class="card">
+        <ul>
+          <li>📖 Browse this drill twice tonight</li>
+          <li>🛌 Sleep by 11 PM — rest &gt; cramming</li>
+          <li>☕ Normal breakfast tomorrow</li>
+          <li>📱 Glance at Mindset + Five Sentences in the morning</li>
+          <li>🚗 Arrive calm, breathe deep</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="final">
+      <h2><span class="emoji">🌟</span> Trust Your Prep</h2>
+      <p>You scored <strong>82% on the practice drill</strong>.</p>
+      <p>You've trained your filters.<br>You know the mindset.</p>
+      <p class="big">Tomorrow you don't need to be perfect — just steady.</p>
+      <p>Breathe. Read carefully.<br>Pick the calm answer.</p>
+      <p style="margin-top: 14px; font-size: 18px; font-weight: 700;">
+        💪 Good luck, Aung Min!
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.panel;
+      
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      
+      tab.classList.add('active');
+      document.getElementById('panel-' + target).classList.add('active');
+      
+      // Scroll active tab into view in tab bar
+      tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      
+      // Scroll page to top of content
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
